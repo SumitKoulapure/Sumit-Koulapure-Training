@@ -1,0 +1,32 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+*.log
+pids
+*.pid
+*.seed
+*.iml
+.idea/
+.vscode/
+
+# Angular
+/dist/
+/tmp/
+/out-tsc/
+/bazel-out/
+e2e/*.js
+e2e/*.map
+e2e/*.d.ts
+src/environments/*.ts.template
+coverage/
+
+# Editor specific
+.vscode/
+.idea/
+
+# Operating System specific
+.DS_Store
+Thumbs.db

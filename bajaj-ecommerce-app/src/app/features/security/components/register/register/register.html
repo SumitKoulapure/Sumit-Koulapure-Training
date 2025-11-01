@@ -1,0 +1,131 @@
+<div class="register-container">
+  <h2 class="text-center">User Registration</h2>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <!-- Name -->
+    <div class="form-group">
+      <label>Name</label>
+      <input formControlName="name" class="form-control" placeholder="Enter your name" />
+      @if (registerForm.get('name')?.hasError('required') && registerForm.get('name')?.touched) {
+        <div class="alert alert-danger mt-2">Name is required.</div>
+      }
+      @if (registerForm.get('name')?.hasError('minlength') && registerForm.get('name')?.touched) {
+        <div class="alert alert-danger mt-2">Name must be at least 3 characters.</div>
+      }
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+      <label>Email</label>
+      <input formControlName="email" type="email" class="form-control" placeholder="Enter your email" />
+      @if (registerForm.get('email')?.hasError('required') && registerForm.get('email')?.touched) {
+        <div class="alert alert-danger mt-2">Email is required.</div>
+      }
+      @if (registerForm.get('email')?.hasError('email') && registerForm.get('email')?.touched) {
+        <div class="alert alert-danger mt-2">Enter a valid email address.</div>
+      }
+    </div>
+
+    <!-- Password -->
+    <div class="form-group">
+      <label>Password</label>
+      <input formControlName="passwordHash" type="password" class="form-control" placeholder="Enter password" />
+      @if (registerForm.get('passwordHash')?.hasError('required') && registerForm.get('passwordHash')?.touched) {
+        <div class="alert alert-danger mt-2">Password is required.</div>
+      }
+      @if (registerForm.get('passwordHash')?.hasError('minlength') && registerForm.get('passwordHash')?.touched) {
+        <div class="alert alert-danger mt-2">Password must be at least 6 characters.</div>
+      }
+    </div>
+
+    <!-- Phone -->
+    <div class="form-group">
+      <label>Phone</label>
+      <input formControlName="phone" class="form-control" placeholder="10-digit phone number" />
+      @if (registerForm.get('phone')?.hasError('required') && registerForm.get('phone')?.touched) {
+        <div class="alert alert-danger mt-2">Phone number is required.</div>
+      }
+      @if (registerForm.get('phone')?.hasError('pattern') && registerForm.get('phone')?.touched) {
+        <div class="alert alert-danger mt-2">Enter a valid 10-digit phone number.</div>
+      }
+    </div>
+
+    <!-- Role -->
+    <div class="form-group">
+      <label>Role</label>
+      <select formControlName="role" class="form-control">
+        <option value="customer">Customer</option>
+        <option value="admin">Admin</option>
+      </select>
+      @if (registerForm.get('role')?.hasError('required') && registerForm.get('role')?.touched) {
+        <div class="alert alert-danger mt-2">Role selection is required.</div>
+      }
+    </div>
+
+    <!-- Address Array -->
+    <h4 class="mt-4">Addresses</h4>
+
+    <div formArrayName="addresses">
+      <div *ngFor="let addr of addresses.controls; let i = index" [formGroupName]="i" class="address-box">
+
+        <label>Label</label>
+        <input formControlName="label" class="form-control" placeholder="Home / Office" />
+        @if (addr.get('label')?.hasError('required') && addr.get('label')?.touched) {
+          <div class="alert alert-danger mt-2">Label is required.</div>
+        }
+
+        <label>Street</label>
+        <input formControlName="street" class="form-control" placeholder="Street address" />
+        @if (addr.get('street')?.hasError('required') && addr.get('street')?.touched) {
+          <div class="alert alert-danger mt-2">Street is required.</div>
+        }
+
+        <label>City</label>
+        <input formControlName="city" class="form-control" placeholder="City" />
+        @if (addr.get('city')?.hasError('required') && addr.get('city')?.touched) {
+          <div class="alert alert-danger mt-2">City is required.</div>
+        }
+
+        <label>State</label>
+        <input formControlName="state" class="form-control" placeholder="State" />
+        @if (addr.get('state')?.hasError('required') && addr.get('state')?.touched) {
+          <div class="alert alert-danger mt-2">State is required.</div>
+        }
+
+        <label>Postal Code</label>
+        <input formControlName="postalCode" class="form-control" placeholder="Postal Code" />
+        @if (addr.get('postalCode')?.hasError('required') && addr.get('postalCode')?.touched) {
+          <div class="alert alert-danger mt-2">Postal Code is required.</div>
+        }
+        @if (addr.get('postalCode')?.hasError('pattern') && addr.get('postalCode')?.touched) {
+          <div class="alert alert-danger mt-2">Enter a valid 6-digit postal code.</div>
+        }
+
+        <label>Country</label>
+        <input formControlName="country" class="form-control" placeholder="Country" />
+        @if (addr.get('country')?.hasError('required') && addr.get('country')?.touched) {
+          <div class="alert alert-danger mt-2">Country is required.</div>
+        }
+
+        <div class="form-check mt-2">
+          <input type="checkbox" formControlName="isDefault" class="form-check-input" />
+          <label class="form-check-label">Set as Default</label>
+        </div>
+
+        <button type="button" class="btn-remove" (click)="removeAddress(i)" *ngIf="addresses.length > 1">
+          Remove Address
+        </button>
+      </div>
+    </div>
+
+    <button type="button" class="btn-add" (click)="addAddress()">+ Add Another Address</button>
+
+    <div class="text-center mt-3">
+      <button class="btn-submit" type="submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Registering...' : 'Register' }}
+      </button>
+    </div>
+
+    <p class="message mt-3 text-center">{{ message }}</p>
+  </form>
+</div>

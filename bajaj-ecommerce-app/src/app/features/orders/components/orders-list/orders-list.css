@@ -1,0 +1,147 @@
+/* Main dark container */
+.orders-container {
+  background-color: #0b0b0b;
+  color: #e0e0e0;
+  border-radius: 12px;
+  padding: 2rem;
+  min-height: 100vh;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* Heading */
+.orders-container h4 {
+  font-weight: 700;
+  color: #f9f9f9;
+  text-align: center;
+  margin-bottom: 2rem;
+  letter-spacing: 0.6px;
+  font-size: 1.6rem;
+}
+
+/* Back link button */
+.back-link {
+  background: #1a1a1a;
+  color: #e6e6e6 !important;
+  text-decoration: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 500;
+  border: 1px solid #2c2c2c;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+}
+
+.back-link:hover {
+  background: #2a2a2a;
+  color: #ffffff !important;
+  border-color: #3a3a3a;
+  transform: translateY(-2px);
+}
+
+/* Bootstrap icon styling */
+.back-link i {
+  font-size: 1.1rem;
+  color: #ffc107; /* soft golden icon */
+}
+
+/* Order card */
+.order-card {
+  background: linear-gradient(145deg, #141414, #1b1b1b);
+  border: 1px solid #2c2c2c;
+  border-radius: 14px;
+  transition: all 0.3s ease;
+  color: #d6d6d6;
+}
+
+.order-card:hover {
+  transform: translateY(-4px);
+  border-color: #3c3c3c;
+  box-shadow: 0 6px 18px rgba(255, 255, 255, 0.08);
+}
+
+/* Divider */
+.divider {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Order list styling */
+.order-items li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 0.95rem;
+}
+
+.order-items li:last-child {
+  border-bottom: none;
+}
+
+/* Item text colors */
+.item-name {
+  color: #f4f4f4;
+  font-weight: 500;
+}
+
+.text-muted {
+  color: #aaaaaa !important;
+}
+
+.item-price {
+  color: #ffb300;
+  margin: 0 10px;
+}
+
+.text-success {
+  color: #66bb6a !important;
+}
+
+/* ETA text */
+.eta {
+  font-size: 0.9rem;
+  margin-top: 12px;
+  color: #9e9e9e;
+}
+
+.eta span {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* Empty message */
+.alert-info {
+  background-color: #1b1b1b;
+  border: 1px solid #2d2d2d;
+  color: #bfbfbf;
+  text-align: center;
+  border-radius: 10px;
+  padding: 1rem;
+  font-size: 0.95rem;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .orders-container {
+    padding: 1rem;
+  }
+
+  .order-items li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .fw-bold.text-success {
+    font-size: 1rem;
+  }
+
+  .item-price, .text-success {
+    margin-top: 4px;
+  }
+
+  .back-link {
+    width: 100%;
+    text-align: center;
+  }
+}

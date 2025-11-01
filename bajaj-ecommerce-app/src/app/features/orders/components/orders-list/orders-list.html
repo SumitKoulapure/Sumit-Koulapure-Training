@@ -1,0 +1,53 @@
+<div class="orders-container container py-4">
+
+  <!-- 🔙 Back Button -->
+  <div class="d-flex justify-content-start mb-4">
+    <a class="back-link nav-link d-flex align-items-center gap-2" [routerLink]="['/products']">
+      <i class="bi bi-arrow-left"></i>
+      <span>Back to Products</span>
+    </a>
+  </div>
+
+  <h4>Your Orders</h4>
+
+  @if (orders.length === 0) {
+    <div class="alert alert-info mt-3">
+      No orders yet. Complete checkout to see them here.
+    </div>
+  } @else {
+    <div class="row g-4 mt-3">
+      @for (o of orders; track o._id) {
+      <div class="col-12">
+        <div class="card order-card shadow-sm">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+              <div class="mb-2">
+                <div class="fw-bold text-light">Order #{{ o._id }}</div>
+                <div class="text-secondary">Status: {{ o.orderStatus || 'Pending' }}</div>
+              </div>
+              <div class="fw-bold text-success fs-5">₹ {{ o.totalAmount || 0 }}</div>
+            </div>
+
+            <hr class="divider">
+
+            <ul class="list-unstyled mb-0 order-items">
+              @for (it of o.items; track it.productId) {
+              <li>
+                <span class="item-name">{{ it.name }}</span>
+                <span class="text-muted">x{{ it.quantity }}</span>
+                <span class="item-price">₹{{ it.price }}</span>
+                <span class="text-success">Total ₹{{ it.total }}</span>
+              </li>
+              }
+            </ul>
+
+            <div class="eta text-muted mt-3">
+              🚚 Estimated Delivery: <span>3–5 days</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+  }
+</div>

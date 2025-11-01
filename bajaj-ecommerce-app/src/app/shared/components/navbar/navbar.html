@@ -1,0 +1,107 @@
+<nav class="navbar navbar-expand-lg custom-navbar">
+  <div class="container-fluid">
+    <!-- Hamburger / Sidebar toggle -->
+    <button class="navbar-toggler" type="button" (click)="toggleSidebar()">
+      <i class="bi bi-list"></i>
+    </button>
+
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold fs-4 text-uppercase" [routerLink]="['/']" routerLinkActive="active">
+      <i class="bi bi-bag-heart me-2 text-accent"></i> Bajaj ECommerce App
+    </a>
+
+    <!-- Toggler -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor01"
+      aria-controls="navbarColor01" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Links -->
+    <div class="collapse navbar-collapse" id="navbarColor01">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/home']" routerLinkActive="active">
+            <i class="bi bi-house-door"></i> Home
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/products']" routerLinkActive="active">
+            <i class="bi bi-box-seam"></i> Products
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/category']" routerLinkActive="active">
+            <i class="bi bi-tags"></i> Category
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link position-relative" [routerLink]="['/cart']" routerLinkActive="active">
+            <i class="bi bi-cart"></i> Cart
+            @if (cartCount > 0) {
+              <span class="position-absolute translate-middle badge rounded-pill bg-danger" style="top:-2px; margin-left: 4px;">
+                {{ cartCount }}
+              </span>
+            }
+          </a>
+        </li>
+
+        @if (showOrders) {
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/orders']" routerLinkActive="active">
+            <i class="bi bi-bag-check"></i> Orders
+          </a>
+        </li>
+        }
+
+        <!-- ✅ ADMIN BUTTON (Only for Admin role) -->
+        @if (isAdmin) {
+        <li class="nav-item">
+          <a class="nav-link text-warning fw-semibold" [routerLink]="['/admin']" routerLinkActive="active">
+            <i class="bi bi-shield-lock"></i> Admin Panel
+          </a>
+        </li>
+        }
+
+      </ul>
+
+      <!-- Search + Auth -->
+      <form class="d-flex align-items-center" (submit)="$event.preventDefault(); onSearch()">
+        <div class="position-relative me-3">
+          <input
+            class="form-control search-input"
+            type="search"
+            placeholder="Search products"
+            [(ngModel)]="searchQuery"
+            name="searchQuery"
+            (input)="onSearch($event)"
+          />
+          @if (searchQuery) {
+            <button
+              type="button"
+              class="btn btn-sm btn-link position-absolute end-0 top-50 translate-middle-y"
+              (click)="clearSearch()">
+              <i class="bi bi-x-circle"></i>
+            </button>
+          }
+        </div>
+
+        @if (!isLoggedIn) {
+          <a class="nav-link" [routerLink]="['/auth/login']">
+            <i class="bi bi-person-circle"></i> Login
+          </a>
+          <a class="nav-link" [routerLink]="['/auth/register']">
+            <i class="bi bi-person-plus"></i> Sign Up
+          </a>
+        } @else {
+          <a class="nav-link"  [routerLink]="['/']" (click)="logout()">
+            <i class="bi bi-box-arrow-right"></i> Logout
+          </a>
+        }
+      </form>
+    </div>
+  </div>
+</nav>

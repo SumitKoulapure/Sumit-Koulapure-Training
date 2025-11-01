@@ -1,0 +1,2 @@
+.toast-container { pointer-events: none; }
+.toast { pointer-events: all; }

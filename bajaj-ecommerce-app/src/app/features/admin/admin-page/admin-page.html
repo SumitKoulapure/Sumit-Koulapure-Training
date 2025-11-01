@@ -1,0 +1,115 @@
+<div class="admin-portal">
+  
+
+  <!-- Main Form Card -->
+  <div class="container mt-5 pt-5">
+    <div class="card shadow-lg p-4 rounded-4 bg-light">
+      <h2 class="text-center mb-4 text-dark fw-semibold">Product Registration</h2>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <div class="row g-3">
+
+          <!-- Product Name -->
+          <div class="col-md-6">
+            <label class="form-label">Product Name</label>
+            <input type="text" class="form-control" formControlName="name" placeholder="Enter product name">
+            <div *ngIf="submitted && f['name'].errors" class="text-danger small">
+              Product name is required (min 3 characters)
+            </div>
+          </div>
+
+          <!-- SKU -->
+          <div class="col-md-6">
+            <label class="form-label">SKU</label>
+            <input type="text" class="form-control" formControlName="sku" placeholder="Enter SKU code">
+            <div *ngIf="submitted && f['sku'].errors" class="text-danger small">
+              SKU is required
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="col-12">
+            <label class="form-label">Description</label>
+            <textarea rows="3" class="form-control" formControlName="description" placeholder="Product description"></textarea>
+            <div *ngIf="submitted && f['description'].errors" class="text-danger small">
+              Description must be at least 10 characters long
+            </div>
+          </div>
+
+          <!-- Price -->
+          <div class="col-md-4">
+            <label class="form-label">Price</label>
+            <input type="number" class="form-control" formControlName="price" placeholder="Enter price">
+          </div>
+
+          <!-- Discount -->
+          <div class="col-md-4">
+            <label class="form-label">Discount (%)</label>
+            <input type="number" class="form-control" formControlName="discount" placeholder="0-100">
+          </div>
+
+          <!-- Stock -->
+          <div class="col-md-4">
+            <label class="form-label">Stock</label>
+            <input type="number" class="form-control" formControlName="stock" placeholder="Available quantity">
+          </div>
+
+          <!-- Category -->
+          <div class="col-md-4">
+            <label class="form-label">Category ID</label>
+            <input type="text" class="form-control" formControlName="categoryId" placeholder="Enter Category ID">
+          </div>
+
+          <!-- Brand -->
+          <div class="col-md-4">
+            <label class="form-label">Brand</label>
+            <input type="text" class="form-control" formControlName="brand" placeholder="Brand name">
+          </div>
+
+          <!-- Color -->
+          <div class="col-md-4">
+            <label class="form-label">Color</label>
+            <input type="text" class="form-control" formControlName="color" placeholder="Color">
+          </div>
+
+          <!-- Material -->
+          <div class="col-md-6">
+            <label class="form-label">Material</label>
+            <input type="text" class="form-control" formControlName="material" placeholder="Material">
+          </div>
+
+          <!-- Warranty -->
+          <div class="col-md-6">
+            <label class="form-label">Warranty</label>
+            <input type="text" class="form-control" formControlName="warranty" placeholder="e.g. 7 Months">
+          </div>
+
+          <!-- Rating -->
+          <div class="col-md-6">
+            <label class="form-label">Rating</label>
+            <input type="number" class="form-control" formControlName="rating" placeholder="0-5">
+          </div>
+
+          <!-- Number of Reviews -->
+          <div class="col-md-6">
+            <label class="form-label">Number of Reviews</label>
+            <input type="number" class="form-control" formControlName="numReviews" placeholder="No. of reviews">
+          </div>
+
+          <!-- Featured -->
+          <div class="col-12 d-flex align-items-center">
+            <input type="checkbox" formControlName="isFeatured" class="form-check-input me-2">
+            <label>Mark as Featured</label>
+          </div>
+
+          <div class="col-12 text-center mt-4">
+            <button type="submit" class="btn btn-dark px-5 py-2 rounded-pill">
+              Register Product
+            </button>
+          </div>
+
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

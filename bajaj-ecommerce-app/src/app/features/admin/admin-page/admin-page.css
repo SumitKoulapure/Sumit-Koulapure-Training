@@ -1,0 +1,148 @@
+/* 🌙 Dark Neon Admin Portal Theme */
+
+body {
+  background-color: #0e0e0e;
+  font-family: "Poppins", sans-serif;
+  color: #eaeaea;
+  margin: 0;
+  padding-top: 70px; /* ✅ Push content below navbar */
+}
+
+/* 🌐 Navbar Styling */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: linear-gradient(90deg, #000000, #111111);
+  border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+  box-shadow: 0 2px 15px rgba(0, 255, 255, 0.15);
+}
+
+.navbar-brand {
+  color: #00ffff !important;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.navbar-brand:hover {
+  color: #00aaff !important;
+}
+
+.navbar-toggler {
+  border-color: #00ffff;
+}
+
+.navbar-toggler-icon {
+  filter: invert(84%) sepia(100%) saturate(5000%) hue-rotate(140deg);
+}
+
+/* 🧾 Form Card */
+.container {
+  margin-top: 30px; /* ✅ Space between navbar and form */
+}
+
+.card {
+  background: linear-gradient(145deg, #1a1a1a, #121212);
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.15);
+  color: #eaeaea;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  padding: 40px;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 35px rgba(0, 255, 255, 0.25);
+}
+
+.card h2 {
+  color: #00ffff;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* 📋 Form Fields */
+.form-label {
+  display: block;
+  font-weight: 500;
+  color: #ccc;
+  margin-bottom: 5px;
+}
+
+.form-control {
+  width: 100%;
+  background: #1c1c1c;
+  border: 1px solid #333;
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 14px;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #00ffff;
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
+}
+
+/* Checkbox */
+.form-check-input {
+  background-color: #1a1a1a;
+  border: 1px solid #333;
+}
+
+.form-check-input:checked {
+  accent-color: #00ffff;
+}
+
+.form-check-label {
+  color: #aaa;
+}
+
+/* 🧠 Error Message */
+.text-danger.small {
+  font-size: 0.8rem;
+  margin-top: 2px;
+}
+
+/* 💎 Buttons */
+.btn-dark {
+  background: linear-gradient(90deg, #00ffff, #00aaff);
+  color: #0e0e0e;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+.btn-dark:hover {
+  background: linear-gradient(90deg, #00aaff, #0077ff);
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+/* 💬 Checkbox Line */
+.d-flex.align-items-center label {
+  color: #ccc;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .card {
+    padding: 25px;
+  }
+
+  .navbar-brand {
+    font-size: 1rem;
+  }
+
+  .form-label {
+    font-size: 0.9rem;
+  }
+}
